@@ -1,5 +1,7 @@
 import 'dart:io';
+
 import 'package:dio/dio.dart';
+
 import '../config/api_config.dart';
 import '../models/user_model.dart';
 import '../models/absensi_model.dart';
@@ -70,7 +72,8 @@ class ApiService {
           return detail.toString();
         }
       }
-      return error.message ?? 'Terjadi kesalahan jaringan (${error.response?.statusCode})';
+      return error.message ??
+          'Terjadi kesalahan jaringan (${error.response?.statusCode})';
     }
     return error.toString();
   }
@@ -80,14 +83,9 @@ class ApiService {
     try {
       final dio = await _getDio();
       final response = await dio.post(
-        '/login',
-        data: {
-          'username': username.trim(),
-          'password': password.trim(),
-        },
-        options: Options(
-          contentType: Headers.formUrlEncodedContentType,
-        ),
+        '/auth/login',
+        data: {'username': username.trim(), 'password': password.trim()},
+        options: Options(contentType: Headers.formUrlEncodedContentType),
       );
 
       final token = response.data['access_token'] as String;
@@ -120,21 +118,16 @@ class ApiService {
   }) async {
     try {
       final dio = await _getDio();
-      final fileName = 'foto_masuk_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      final fileName =
+          'foto_masuk_${DateTime.now().millisecondsSinceEpoch}.jpg';
 
       final formData = FormData.fromMap({
         'latitude': latitude,
         'longitude': longitude,
-        'foto': await MultipartFile.fromFile(
-          fotoFile.path,
-          filename: fileName,
-        ),
+        'foto': await MultipartFile.fromFile(fotoFile.path, filename: fileName),
       });
 
-      final response = await dio.post(
-        '/absen/masuk',
-        data: formData,
-      );
+      final response = await dio.post('/absen/masuk', data: formData);
 
       return response.data as Map<String, dynamic>;
     } catch (e) {
@@ -150,21 +143,16 @@ class ApiService {
   }) async {
     try {
       final dio = await _getDio();
-      final fileName = 'foto_pulang_${DateTime.now().millisecondsSinceEpoch}.jpg';
+      final fileName =
+          'foto_pulang_${DateTime.now().millisecondsSinceEpoch}.jpg';
 
       final formData = FormData.fromMap({
         'latitude': latitude,
         'longitude': longitude,
-        'foto': await MultipartFile.fromFile(
-          fotoFile.path,
-          filename: fileName,
-        ),
+        'foto': await MultipartFile.fromFile(fotoFile.path, filename: fileName),
       });
 
-      final response = await dio.post(
-        '/absen/pulang',
-        data: formData,
-      );
+      final response = await dio.post('/absen/pulang', data: formData);
 
       return response.data as Map<String, dynamic>;
     } catch (e) {

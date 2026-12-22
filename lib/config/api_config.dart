@@ -2,7 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiConfig {
   // Alamat IPv4 lokal laptop sebagai default
-  static const String defaultBaseUrl = 'http://10.205.87.242:8000';
+  static const String defaultBaseUrl = 'https://www.cloudflare.com/';
   static const String keyBaseUrl = 'pref_server_base_url';
   static const String keyToken = 'pref_access_token';
   static const String keyUserNama = 'pref_user_nama';
