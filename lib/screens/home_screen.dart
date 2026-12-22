@@ -363,7 +363,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 label: 'Jam Masuk',
                                 time: _todayAbsen?.jamMasuk != null
                                     ? DateFormat('HH:mm').format(
-                                        DateTime.parse(_todayAbsen!.jamMasuk!))
+                                        DateTime.parse(_todayAbsen!.jamMasuk!)
+                                            .add(const Duration(hours: 7)))
                                     : '--:--',
                                 status: _todayAbsen?.status,
                               ),
@@ -374,7 +375,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 label: 'Jam Pulang',
                                 time: _todayAbsen?.jamPulang != null
                                     ? DateFormat('HH:mm').format(
-                                        DateTime.parse(_todayAbsen!.jamPulang!))
+                                        DateTime.parse(_todayAbsen!.jamPulang!)
+                                            .add(const Duration(hours: 7)))
                                     : '--:--',
                                 status: _todayAbsen?.jamPulang != null
                                     ? 'selesai'

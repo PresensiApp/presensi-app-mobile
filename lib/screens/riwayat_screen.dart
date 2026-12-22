@@ -57,7 +57,7 @@ class _RiwayatScreenState extends State<RiwayatScreen> {
   String _formatJam(String? rawTime) {
     if (rawTime == null) return '-';
     try {
-      final dt = DateTime.parse(rawTime);
+      final dt = DateTime.parse(rawTime).add(const Duration(hours: 7));
       return DateFormat('HH:mm').format(dt);
     } catch (_) {
       return rawTime;
